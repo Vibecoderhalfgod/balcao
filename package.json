@@ -1,0 +1,38 @@
+{
+  "name": "balcao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI front desk for small clinics: a website widget with real appointment times, and an agenda for reception.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/build.ts && node --env-file-if-exists=.env src/server/main.ts",
+    "start": "node --env-file-if-exists=.env src/server/main.ts",
+    "build": "node scripts/build.ts",
+    "check": "tsc && prettier --check .",
+    "test": "node --test \"tests/*.test.ts\"",
+    "evals": "node --env-file-if-exists=.env evals/run.ts",
+    "password": "node scripts/password.ts",
+    "cleanup": "node --env-file-if-exists=.env scripts/cleanup.ts",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.6",
+    "pg": "^8.23.1",
+    "preact": "^11.3.0",
+    "zod": "^4.6.7",
+    "@electric-sql/pglite": "^0.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

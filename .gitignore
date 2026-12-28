@@ -1,0 +1,6 @@
+node_modules
+.env
+.data
+public
+demo-dist
+.DS_Store
